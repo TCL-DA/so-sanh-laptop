@@ -317,8 +317,8 @@
   <div class="tablewrap">
   <table>
     <colgroup>
-      <col style="width:4.5%"><col style="width:14%"><col style="width:7%"><col style="width:7.5%"><col style="width:6%">
-      <col style="width:5.5%"><col style="width:9%"><col style="width:8%"><col style="width:10.5%"><col style="width:7.5%"><col style="width:13.5%"><col style="width:7%">
+      <col style="width:4.5%"><col style="width:13%"><col style="width:7%"><col style="width:7.5%"><col style="width:6%">
+      <col style="width:5.5%"><col style="width:9%"><col style="width:7%"><col style="width:10%"><col style="width:5%"><col style="width:7.5%"><col style="width:11.5%"><col style="width:6.5%">
     </colgroup>
     <thead><tr id="lhead"></tr></thead>
     <tbody id="lbody"></tbody>
@@ -334,6 +334,7 @@
         <li><b>Tiền / 1.000 km</b> = giá đã lắp ÷ km đi thêm — càng thấp càng lời. Xếp hạng theo số giữa khoảng.</li>
         <li><b>Giá mới</b> = cặp trước + sau ở shop VN trên web (02/12/2026); có shop đã gồm công thay. <b>Lướt / mới</b> = giá người bán ÷ giá mới.</li>
         <li><b>Điểm tiền / km</b> = 100 × (tiền / km thấp nhất ÷ tiền / km của cặp). <b>Điểm ngân sách</b> = 100 nếu giá đã lắp ≤ 4 tr, mỗi 1 tr vượt trừ 25.</li>
+        <li><b>Hạng lời tiền</b> = xếp theo tiền / 1.000 km ÷ hệ số an toàn (lốp vá ×0,7 thì tiền / km tính đắt lên). Hạng 1 = tốn ít tiền nhất cho mỗi km chạy an toàn. Không tính tiền bỏ ra lúc mua.</li>
         <li><b>Điểm tổng</b> = (0,5 × hiệu năng + 0,3 × điểm tiền / km + 0,2 × điểm ngân sách) × hệ số an toàn. Hạng theo điểm tổng giảm dần; bằng nhau thì đồng hạng.</li>
       </ul>
     </div>
@@ -585,6 +586,8 @@ function lRanks() {
     const v = r => desc ? -r[key] : r[key];
     LOP.forEach(r => { r[out] = 1 + LOP.filter(o => v(o) < v(r)).length; });
   };
+  LOP.forEach(r => { r.loiVal = r.cost / r.heSo; });                // tiền / km có tính an toàn: lốp vá không "lời" giả
+  rankBy("loiVal", false, "loiR");
   rankBy("sc", true, "scR"); rankBy("cost", false, "costR"); rankBy("budPt", true, "giaR"); rankBy("score", true, "rank");
 }
 lRanks();
@@ -599,6 +602,7 @@ const LCOLS = [
   {label:"Hiệu năng (hạng)", key:"sc", dir:-1},
   {label:"Đi thêm (km)", dir:-1, cls:"l", sortKey:r => parseInt(String(r.km).replace(/[~.]/g, ""))},
   {label:"Tiền / 1.000 km (hạng)", key:"cost", dir:1},
+  {label:"Hạng lời tiền", key:"loiR", dir:1},
   {label:"Chạy 170 km/h", key:"v170", dir:-1, cls:"l", text:true},
   {label:"Tình trạng", key:"cond", dir:1, cls:"l", text:true},
   {label:"Điểm tổng /100", key:"score", dir:-1},
@@ -618,6 +622,7 @@ function lRow(r) {
     <td>${metric(ap + r.sc + rk(r.scR), r.sc / MAX_SC, r.scR)}</td>
     <td>${esc(r.km)}</td>
     <td>${metric(esc(r.costTxt) + rk(r.costR), MIN_COST / r.cost, r.costR)}</td>
+    <td class="c score" title="tiền / 1.000 km ÷ hệ số an toàn">${two(r.loiR)}</td>
     <td class="cond ${r.v170.startsWith("không") ? "warn" : ""}">${esc(r.v170)}</td>
     <td class="cond ${r.warn ? "warn" : ""}">${r.warn ? TRI + " " : ""}${esc(r.cond)}</td>
     <td>${metric(fmt(r.score, 1) + (r.heSo < 1 ? ` <span class="rk">×${fmt(r.heSo, 1)}</span>` : ""), r.score / LMAX_SCORE, r.rank)}</td>
@@ -635,6 +640,7 @@ function lPick(r) {
       <dt>Hiệu năng</dt>${bar(r.sc / MAX_SC, r.scR === 1)}<dd>${r.approx ? "~" : ""}${r.sc}${rk(r.scR)}</dd>
       <dt>Tiền / 1.000 km</dt>${bar(MIN_COST / r.cost, r.costR === 1)}<dd>${esc(r.costTxt)}${rk(r.costR)}</dd>
       <dt>Đi thêm</dt><span></span><dd>${esc(r.km)} km</dd>
+      <dt>Hạng lời tiền</dt><span></span><dd>${r.loiR}</dd>
       <dt>Điểm tổng</dt>${bar(r.score / LMAX_SCORE, r.rank === 1)}<dd>${fmt(r.score, 1)}</dd>
     </dl>
     <div class="pick-spec">${esc(r.size)} · lướt / mới ${pct(r)}</div>
