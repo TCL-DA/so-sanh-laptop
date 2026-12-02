@@ -132,18 +132,30 @@
            display: flex; justify-content: space-between; gap: var(--gap); flex-wrap: wrap; }
   .printinfo { display: none; }
 
+  /* Thanh tab: Laptop / Vỏ lốp */
+  .tabs { display: flex; gap: 0; margin-bottom: var(--gap-l); border-bottom: 1px solid var(--hair-strong); }
+  .tabs button { height: 38px; padding: 0 22px; border: 1px solid var(--hair-strong); border-bottom: 0; margin-right: -1px;
+                 background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; letter-spacing: .08em;
+                 text-transform: uppercase; cursor: pointer; transition: background-color .15s, color .15s; }
+  .tabs button:hover { background: var(--hair); }
+  .tabs button[aria-selected=true] { background: var(--tile); border-color: var(--tile); color: var(--on-tile); }
+  td.cond { font-size: 12px; line-height: 1.3; }
+  td.cond.warn { color: var(--warn-ink); }
+  tr.loai td { color: var(--muted); }
+
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
   @media print {
     html, body { background: #fff; }
     .page { padding: 0; max-width: none; zoom: .59; }
-    col:nth-child(3) { width: 19% !important; } col:nth-child(5) { width: 11% !important; }
-    col:nth-child(8), col:nth-child(9) { width: 8% !important; } col:nth-child(10) { width: 9% !important; }
-    col:nth-child(11) { width: 14.5% !important; } col:nth-child(4) { width: 7.5% !important; }
+    #tab-laptop col:nth-child(3) { width: 19% !important; } #tab-laptop col:nth-child(5) { width: 11% !important; }
+    #tab-laptop col:nth-child(8), #tab-laptop col:nth-child(9) { width: 8% !important; } #tab-laptop col:nth-child(10) { width: 9% !important; }
+    #tab-laptop col:nth-child(11) { width: 14.5% !important; } #tab-laptop col:nth-child(4) { width: 7.5% !important; }
+    .tabs { display: none; }
     .pick-metrics dt:nth-of-type(4), .pick-metrics dt:nth-of-type(4) ~ * { display: none; }
     .seller { display: inline; margin-left: 4px; }
     .seller::before { content: "· "; }
-    tbody td:nth-child(4) { white-space: nowrap; }
+    #tab-laptop tbody td:nth-child(4) { white-space: nowrap; }
     td.gpu { font-size: 10.5px; line-height: 1.15; }
     .num .bar { min-width: 6px; }
     header { padding-bottom: 6px; }
@@ -194,6 +206,11 @@
 </head>
 <body>
 <div class="page">
+  <nav class="tabs" role="tablist" aria-label="Chọn bảng">
+    <button type="button" role="tab" id="tabbtn-laptop" aria-controls="tab-laptop" aria-selected="true">Laptop</button>
+    <button type="button" role="tab" id="tabbtn-lop" aria-controls="tab-lop" aria-selected="false">Vỏ lốp CB650F</button>
+  </nav>
+  <section id="tab-laptop" role="tabpanel" aria-labelledby="tabbtn-laptop">
   <header>
     <div>
       <div class="eyebrow">so sánh laptop · có tính bảo hành</div>
@@ -279,6 +296,65 @@
     </div>
   </div>
   <footer><span>Nguồn: bảng so sánh <i>2026-09-28_so-sanh-laptop-gaming.md</i> · GPU: PassMark · CPU: Cinebench R23 Notebookcheck · chưa kiểm trên máy thật.</span><span class="printinfo" id="printinfo"></span></footer>
+  </section>
+
+  <section id="tab-lop" role="tabpanel" aria-labelledby="tabbtn-lop" hidden>
+  <header>
+    <div>
+      <div class="eyebrow">so sánh vỏ lốp lướt · honda cb650f · zin 120/70 + 180/55</div>
+      <h1>tổng sắp vỏ lốp</h1>
+    </div>
+    <div class="meta"><b>02.12.2026</b> · <span id="lAll"></span> cặp · <span id="lRanked"></span> xếp hạng<br>giá: triệu đồng · ngân sách ~4 tr</div>
+  </header>
+  <p class="sub">Hạng = <b>điểm tổng /100</b>, càng cao càng tốt: 50% hiệu năng · 30% tiền / 1.000 km · 20% giá so ngân sách ~4 tr.
+    Cặp có vá hoặc gai khối nhân hệ số an toàn ×0,7 (2 vá ×0,6). Đủ 12 cặp đều có hạng.</p>
+
+  <div class="section-label"><h2>top 3</h2><span>theo điểm tổng /100 · chạy hỗn hợp, có lúc 170 km/h, có chở người</span></div>
+  <div class="picks" id="lpicks"></div>
+
+  <p class="hint" style="margin-top:var(--gap-l)">Bấm tiêu đề cột để sắp xếp. "+ lắp" = người bán chưa nói bao lắp, đã cộng 0,3 tr công ráp + cân mâm (mức người bán báo).
+    Điểm, km còn lại là ước lượng từ ảnh và bài thử — chưa cầm lốp thật.</p>
+  <div class="tablewrap">
+  <table>
+    <colgroup>
+      <col style="width:4.5%"><col style="width:14%"><col style="width:7%"><col style="width:7.5%"><col style="width:6%">
+      <col style="width:5.5%"><col style="width:9%"><col style="width:8%"><col style="width:10.5%"><col style="width:7.5%"><col style="width:13.5%"><col style="width:7%">
+    </colgroup>
+    <thead><tr id="lhead"></tr></thead>
+    <tbody id="lbody"></tbody>
+  </table>
+  </div>
+
+  <div class="notes">
+    <div>
+      <h2>Cách chấm</h2>
+      <ul>
+        <li><b>Điểm hiệu năng /100</b> = vá &amp; date 30 + vào cua 30 + độ mới 25 + mưa &amp; độ bền 15. Cỡ 190 (không zin) bị trừ ở mục vào cua.</li>
+        <li><b>Đi thêm</b> = km bài thử (bikereifen24, MOTORRAD) trừ phần đã mòn nhìn trên ảnh, theo kiểu chạy có vào cua.</li>
+        <li><b>Tiền / 1.000 km</b> = giá đã lắp ÷ km đi thêm — càng thấp càng lời. Xếp hạng theo số giữa khoảng.</li>
+        <li><b>Giá mới</b> = cặp trước + sau ở shop VN trên web (02/12/2026); có shop đã gồm công thay. <b>Lướt / mới</b> = giá người bán ÷ giá mới.</li>
+        <li><b>Điểm tiền / km</b> = 100 × (tiền / km thấp nhất ÷ tiền / km của cặp). <b>Điểm ngân sách</b> = 100 nếu giá đã lắp ≤ 4 tr, mỗi 1 tr vượt trừ 25.</li>
+        <li><b>Điểm tổng</b> = (0,5 × hiệu năng + 0,3 × điểm tiền / km + 0,2 × điểm ngân sách) × hệ số an toàn. Hạng theo điểm tổng giảm dần; bằng nhau thì đồng hạng.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Ghi chú</h2>
+      <ul>
+        <li><b>Lốp đã vá</b>: Bridgestone ghi không chạy quá <b>128 km/h</b>, Dunlop khoảng 120 km/h; vá đúng phải có nút bịt + miếng dán trong, tháo lốp ra vá.</li>
+        <li><b>S20F</b> hạng cao chủ yếu nhờ rẻ. Dòng S20 ra từ 2012 → <b>chưa có date thì không mua</b>. Giá mới ~8,0 = ước theo S22 cùng cỡ (S20 không còn bán mới).</li>
+        <li><b>Road 6</b> đi xa nhất, tiền / km gần ngang Dunlop, nhưng lốp sau 190 không zin và 6,5 tr ≈ 79% giá mới — mua mới đáng hơn.</li>
+        <li><b>Rosso IV</b> vào cua đã nhất nhóm; lốp sau có vệt đen bóng trong lòng (keo chống xì?) — phải hỏi. Lướt 6,3 tr = 67% giá mới.</li>
+        <li><b>Kingtyre</b> hạng 2 nhưng điểm là <b>ước lượng</b> (~): hãng giá rẻ, chưa có bài thử độc lập, km tạm 4.000–6.000. Phải xem tận nơi, hỏi tên mẫu gai.</li>
+        <li><b>Lốp vá ×0,7</b>: hãng cấm chạy quá 128 km/h sau khi vá, Thành chạy tới 150 km/h. <b>Continental ×0,7</b>: gai khối trượt khi vào cua đường nhựa; giá mới ~4,8 là dòng đường phố (chưa tìm được giá đúng mẫu gai).</li>
+        <li><b>Chạy 170 km/h</b>: lốp W chịu tới 270 km/h nên dư. Lốp đã vá mất cấp tốc độ, hãng cấm quá 128 km/h. MT60 rung từ 120 km/h. Kingtyre phải xem chữ cuối trên hông lốp: H = 210, V = 240, W/ZR = 270.</li>
+        <li><b>Chở người</b>: lốp sau 73 chịu 365 kg, lốp trước 58 chịu 236 kg — dư. Bơm đúng tem xe, đo lúc nguội (CB650F thường 2,5 / 2,9 bar). Sợ trượt bánh sau thì lốp sport-touring (Road 5/6) hợp hơn lốp thể thao (Rosso, S23); không lốp nào bám được trên cát.</li>
+        <li><b>Ưu tiên an toàn hơn tiền</b>: mua mới Michelin Road 5 ~6,8 tr hoặc Road 6 ~8,2 tr, đúng cỡ 120/180, date mới, bám ướt tốt nhất.</li>
+        <li><b>Chốt 02/12</b>: lấy <b>Dunlop 4,7 tr bao lắp</b> (N.Đ.). Xem date cả 2 lốp + mặt trong trước khi trả tiền. Thay xong chạy nhẹ 150–200 km đầu.</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>Nguồn: tin Messenger 3 người bán (3 người bán) 02/12/2026 · bài thử bikereifen24, MOTORRAD 2021/2026, Bridgestone · chưa xem lốp tận nơi.</span><span class="printinfo" id="lprintinfo"></span></footer>
+  </section>
 </div>
 
 <script>
@@ -474,6 +550,136 @@ $("nAll").textContent = ROWS.length;
 buildHead();
 renderPicks();
 render();
+
+// ===================== Tab VỎ LỐP (thêm 02/12/2026, chấm lại cả 12 cặp) =====================
+// price = giá đã lắp; base = giá người bán báo; sc = hiệu năng /100; cost = tiền / 1.000 km (nghìn đồng, số giữa khoảng).
+// heSo = hệ số an toàn: 1 · có vá 0,7 · 2 vá 0,6 · gai khối 0,7 (lốp vá chỉ được chạy ≤ 128 km/h, dưới mức 150 km/h Thành chạy).
+// Điểm tổng /100 = (0,5 × hiệu năng + 0,3 × điểm tiền/km + 0,2 × điểm ngân sách) × hệ số. Hạng tự tính trong lRanks().
+const LOP = [
+  {v170:"được · W 270", name:"Dunlop Sportmax Roadsport 2", seller:"N.Đ. · bao lắp, gởi tiệm gần", size:"120/70 + 180/55", cond:"99% · date 26 · báo không vá", base:4.7, price:4.7, priceTxt:"4,7 bao lắp", newP:8.2, km:"6.000–9.000", cost:650, costTxt:"520–780", sc:81},
+  {v170:"xem chữ hông lốp (H/V/W)", name:"Kingtyre (mới 100%)", seller:"P.M.T. · Dĩ An", size:"120/70 + 180/55", cond:"mới · date 2026 · hãng giá rẻ, chưa có bài thử độc lập", base:3.3, price:3.6, priceTxt:"3,3 + lắp", newP:3.3, km:"~4.000–6.000", cost:720, costTxt:"~600–900", sc:65, approx:true, warn:true},
+  {v170:"được · W 270", name:"Bridgestone S20F", seller:"N.Đ.", size:"120/70 + 190", cond:"90% · báo không vá · chưa có date, dòng 2012", base:3.3, price:3.6, priceTxt:"3,3 + lắp", newP:8.0, newTxt:"~8,0", km:"3.500–4.000", cost:950, costTxt:"900–1.000", sc:64, warn:true},
+  {v170:"được · W 270", name:"Michelin Road 6", seller:"P.M.T. · Dĩ An", size:"120/70 + 190", cond:"99% · chưa hỏi date, vá · 190 không zin", base:6.5, price:6.8, priceTxt:"6,5 + lắp", newP:8.2, km:"9.000–12.000", cost:665, costTxt:"570–760", sc:73, warn:true},
+  {v170:"được · W 270", name:"Pirelli Diablo Rosso III", seller:"P.M.T. · Dĩ An", size:"120/70 + 180/55", cond:"98% · chưa hỏi date, vá", base:5.2, price:5.5, priceTxt:"5,2 + lắp", newP:8.3, km:"3.000–5.500", cost:1400, costTxt:"1.000–1.800", sc:76},
+  {v170:"không · rung từ 120", name:"Pirelli MT60 RS (cặp 1)", seller:"D.Hg. · HCM", size:"chưa ghi cỡ — hỏi người bán", cond:"không vá · gai dọc đường, rung từ 120 km/h", base:4.2, price:4.5, priceTxt:"4,2 + lắp", newP:10.8, km:"3.500–4.000", cost:1200, costTxt:"1.100–1.300", sc:59},
+  {v170:"được · W 270", name:"Pirelli Diablo Rosso IV", seller:"P.M.T. · Dĩ An", size:"120/70 + 180/55", cond:"98% · trong lòng lốp sau có vệt đen bóng", base:6.3, price:6.6, priceTxt:"6,3 + lắp", newP:9.4, km:"4.000–5.500", cost:1425, costTxt:"1.200–1.650", sc:79, warn:true},
+  {v170:"được · W 270", name:"Bridgestone S23", seller:"P.M.T. · Dĩ An", size:"120/70 + 190", cond:"90% · mòn nhanh nhất nhóm · 190 không zin", base:4.8, price:5.1, priceTxt:"4,8 + lắp", newP:7.7, km:"2.000–3.000", cost:2125, costTxt:"1.700–2.550", sc:66, warn:true},
+  {v170:"không · vá ≤ 128", name:"Bridgestone S22", seller:"D.Hg. · HCM, bao ráp", size:"120/70 + 180/55", cond:"date 2023–2024 · lốp sau vá 1 lỗ", base:3.6, price:3.6, priceTxt:"3,6 bao ráp", newP:7.6, km:"3.000–4.000", cost:1050, costTxt:"900–1.200", sc:63, warn:true, heSo:0.7},
+  {v170:"không · Q 160 (TKC 80)", name:"Continental (gai khối)", seller:"D.Hg. · HCM", size:"120/70 + 180/55", cond:"lốp trước gai khối, không hợp vào cua đường nhựa", base:1.99, price:2.3, priceTxt:"1,99 + lắp", newP:4.8, newTxt:"~4,8", km:"~3.000–5.000", cost:615, costTxt:"~460–770", sc:34, approx:true, warn:true, heSo:0.7},
+  {v170:"không · vá ≤ 128", name:"Pirelli MT60 RS (cặp 2)", seller:"D.Hg. · HCM", size:"chưa ghi cỡ — hỏi người bán", cond:"vá miếng ô tô", base:3.2, price:3.5, priceTxt:"3,2 + lắp", newP:10.8, km:"3.500–4.000", cost:940, costTxt:"880–1.000", sc:50, warn:true, heSo:0.7},
+  {v170:"không · vá ≤ 128", name:"Bridgestone S22", seller:"N.Đ.", size:"120/70 + 190", cond:"lốp sau 2 vá ép · mép rãnh mẻ", base:2.5, price:2.8, priceTxt:"2,5 + lắp", newP:8.1, km:"2.500–3.500", cost:960, costTxt:"800–1.120", sc:50, warn:true, heSo:0.6},
+];
+const MIN_COST = Math.min(...LOP.map(r => r.cost)), MAX_SC = Math.max(...LOP.map(r => r.sc));
+function lRanks() {
+  LOP.forEach(r => {
+    r.costPt = 100 * MIN_COST / r.cost;
+    r.budPt = Math.max(0, 100 - 25 * Math.max(0, r.price - 4));   // ≤ 4 tr = 100, vượt 1 tr trừ 25
+    r.heSo = r.heSo || 1;
+    r.score = Math.round((0.5 * r.sc + 0.3 * r.costPt + 0.2 * r.budPt) * r.heSo * 10) / 10;
+  });
+  const rankBy = (key, desc, out) => {                            // bằng nhau thì đồng hạng
+    const v = r => desc ? -r[key] : r[key];
+    LOP.forEach(r => { r[out] = 1 + LOP.filter(o => v(o) < v(r)).length; });
+  };
+  rankBy("sc", true, "scR"); rankBy("cost", false, "costR"); rankBy("budPt", true, "giaR"); rankBy("score", true, "rank");
+}
+lRanks();
+const LMAX_SCORE = Math.max(...LOP.map(r => r.score));
+const LCOLS = [
+  {label:"Hạng", key:"rank", dir:1},
+  {label:"Cặp lốp", key:"name", dir:1, cls:"l", text:true},
+  {label:"Cỡ", key:"size", dir:1, cls:"l", text:true},
+  {label:"Giá đã lắp (hạng)", key:"price", dir:1},
+  {label:"Giá mới", key:"newP", dir:1},
+  {label:"Lướt / mới", dir:1, sortKey:r => r.base / r.newP},
+  {label:"Hiệu năng (hạng)", key:"sc", dir:-1},
+  {label:"Đi thêm (km)", dir:-1, cls:"l", sortKey:r => parseInt(String(r.km).replace(/[~.]/g, ""))},
+  {label:"Tiền / 1.000 km (hạng)", key:"cost", dir:1},
+  {label:"Chạy 170 km/h", key:"v170", dir:-1, cls:"l", text:true},
+  {label:"Tình trạng", key:"cond", dir:1, cls:"l", text:true},
+  {label:"Điểm tổng /100", key:"score", dir:-1},
+];
+let lSort = 0, lDir = 1;
+const pct = r => r.newP === r.base ? "100% (mới)" : Math.round(r.base / r.newP * 100) + "%";
+
+function lRow(r) {
+  const ap = r.approx ? "~" : "";
+  return `<tr class="${r.rank <= 3 ? "top3" : ""}">
+    <td class="rank">${two(r.rank)}</td>
+    <td><span class="model">${esc(r.name)}</span><span class="seller">${esc(r.seller)}</span></td>
+    <td>${esc(r.size)}</td>
+    <td class="r">${esc(r.priceTxt)}${rk(r.giaR)}</td>
+    <td class="r">${r.newTxt || fmt(r.newP, 1)}</td>
+    <td class="c">${pct(r)}</td>
+    <td>${metric(ap + r.sc + rk(r.scR), r.sc / MAX_SC, r.scR)}</td>
+    <td>${esc(r.km)}</td>
+    <td>${metric(esc(r.costTxt) + rk(r.costR), MIN_COST / r.cost, r.costR)}</td>
+    <td class="cond ${r.v170.startsWith("không") ? "warn" : ""}">${esc(r.v170)}</td>
+    <td class="cond ${r.warn ? "warn" : ""}">${r.warn ? TRI + " " : ""}${esc(r.cond)}</td>
+    <td>${metric(fmt(r.score, 1) + (r.heSo < 1 ? ` <span class="rk">×${fmt(r.heSo, 1)}</span>` : ""), r.score / LMAX_SCORE, r.rank)}</td>
+  </tr>`;
+}
+function lPick(r) {
+  return `<article class="pick">
+    <div class="pick-top">
+      <div class="pick-rank">${two(r.rank)}</div>
+      <div class="pick-price">${fmt(r.price, 1)}<small>triệu đã lắp · mới ${r.newTxt || fmt(r.newP, 1)}</small></div>
+    </div>
+    <div class="pick-name">${esc(r.name)}</div>
+    <div class="pick-seller">${esc(r.seller)}</div>
+    <dl class="pick-metrics">
+      <dt>Hiệu năng</dt>${bar(r.sc / MAX_SC, r.scR === 1)}<dd>${r.approx ? "~" : ""}${r.sc}${rk(r.scR)}</dd>
+      <dt>Tiền / 1.000 km</dt>${bar(MIN_COST / r.cost, r.costR === 1)}<dd>${esc(r.costTxt)}${rk(r.costR)}</dd>
+      <dt>Đi thêm</dt><span></span><dd>${esc(r.km)} km</dd>
+      <dt>Điểm tổng</dt>${bar(r.score / LMAX_SCORE, r.rank === 1)}<dd>${fmt(r.score, 1)}</dd>
+    </dl>
+    <div class="pick-spec">${esc(r.size)} · lướt / mới ${pct(r)}</div>
+    <div class="pick-warn" style="${r.warn ? "" : "color:var(--muted)"}">${r.warn ? TRI : ""}<span>${esc(r.cond)}</span></div>
+  </article>`;
+}
+function lRender() {
+  const c = LCOLS[lSort], val = c.sortKey || (r => r[c.key]);
+  const list = [...LOP].sort((a, b) => {
+    const va = val(a), vb = val(b);
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    const d = c.text ? String(va).localeCompare(String(vb), "vi") : va - vb;
+    return d !== 0 ? d * lDir : (a.rank ?? 99) - (b.rank ?? 99);
+  });
+  $("lbody").innerHTML = list.map(lRow).join("");
+  $("lhead").querySelectorAll("th").forEach((th, i) => {
+    const on = i === lSort;
+    th.classList.toggle("active", on);
+    th.setAttribute("aria-sort", on ? (lDir === 1 ? "ascending" : "descending") : "none");
+    th.querySelector(".arr").textContent = on ? (lDir === 1 ? "▲" : "▼") : "⇅";
+  });
+  $("lprintinfo").textContent = `Sắp xếp theo: ${c.label} (${lDir === 1 ? "tăng dần" : "giảm dần"})`;
+}
+$("lhead").innerHTML = LCOLS.map((c, i) =>
+  `<th class="sortable ${c.cls || ""}" data-i="${i}" tabindex="0" scope="col" title="Bấm để sắp xếp">${c.label}<span class="arr">⇅</span></th>`).join("");
+$("lhead").querySelectorAll("th").forEach(th => {
+  const go = () => { const i = +th.dataset.i; if (i === lSort) lDir = -lDir; else { lSort = i; lDir = LCOLS[i].dir; } lRender(); };
+  th.addEventListener("click", go);
+  th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+$("lpicks").innerHTML = [...LOP].sort((a, b) => a.rank - b.rank).slice(0, 3).map(lPick).join("");
+$("lAll").textContent = LOP.length;
+$("lRanked").textContent = LOP.length;
+lRender();
+
+// Chuyển tab; địa chỉ #lop mở thẳng tab vỏ lốp.
+function showTab(t) {
+  const lop = t === "lop";
+  $("tab-laptop").hidden = lop; $("tab-lop").hidden = !lop;
+  $("tabbtn-laptop").setAttribute("aria-selected", String(!lop));
+  $("tabbtn-lop").setAttribute("aria-selected", String(lop));
+  document.title = lop ? "Tổng sắp vỏ lốp" : "Tổng sắp laptop";
+  history.replaceState(null, "", lop ? "#lop" : location.pathname + location.search);
+}
+$("tabbtn-laptop").addEventListener("click", () => showTab("laptop"));
+$("tabbtn-lop").addEventListener("click", () => showTab("lop"));
+showTab(location.hash === "#lop" ? "lop" : "laptop");
 </script>
 </body>
 </html>
