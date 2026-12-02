@@ -307,7 +307,7 @@
     <div class="meta"><b>02.12.2026</b> · <span id="lAll"></span> cặp · <span id="lRanked"></span> xếp hạng<br>giá: triệu đồng · ngân sách ~4 tr</div>
   </header>
   <p class="sub">Hạng = <b>điểm tổng /100</b>, càng cao càng tốt: 50% hiệu năng · 30% tiền / 1.000 km · 20% giá so ngân sách ~4 tr.
-    Cặp có vá hoặc gai khối nhân hệ số an toàn ×0,7 (2 vá ×0,6). Đủ 12 cặp đều có hạng.</p>
+    Cặp có vá hoặc gai khối nhân hệ số an toàn ×0,7 (2 vá ×0,6). Đủ 14 cặp đều có hạng (2 cặp Michelin mua mới để so).</p>
 
   <div class="section-label"><h2>top 3</h2><span>theo điểm tổng /100 · chạy hỗn hợp, có lúc 170 km/h, có chở người</span></div>
   <div class="picks" id="lpicks"></div>
@@ -349,7 +349,9 @@
         <li><b>Chạy 170 km/h</b>: lốp W chịu tới 270 km/h nên dư. Lốp đã vá mất cấp tốc độ, hãng cấm quá 128 km/h. MT60 rung từ 120 km/h. Kingtyre phải xem chữ cuối trên hông lốp: H = 210, V = 240, W/ZR = 270.</li>
         <li><b>Chở người</b>: lốp sau 73 chịu 365 kg, lốp trước 58 chịu 236 kg — dư. Bơm đúng tem xe, đo lúc nguội (CB650F thường 2,5 / 2,9 bar). Sợ trượt bánh sau thì lốp sport-touring (Road 5/6) hợp hơn lốp thể thao (Rosso, S23); không lốp nào bám được trên cát.</li>
         <li><b>Ưu tiên an toàn hơn tiền</b>: mua mới Michelin Road 5 ~6,8 tr hoặc Road 6 ~8,2 tr, đúng cỡ 120/180, date mới, bám ướt tốt nhất.</li>
-        <li><b>Chốt 02/12</b>: lấy <b>Dunlop 4,7 tr bao lắp</b> (N.Đ.). Xem date cả 2 lốp + mặt trong trước khi trả tiền. Thay xong chạy nhẹ 150–200 km đầu.</li>
+        <li><b>3 video YouTube (02/12)</b>: <a href="https://www.youtube.com/watch?v=rXiA1MW1sDY">Roadsport 2</a> — thiên đường trường, cao su cứng nên hơi "đơ", ép rất gắt mới trượt nhẹ bánh sau, không trượt bất ngờ, rẻ và bền; ai chạy đèo gắt nên lên S23 / Rosso. <a href="https://www.youtube.com/watch?v=ZvGpE7ttTx0">Road 6</a> (người của cửa hàng bán lốp, mới bắt đầu thử) — bám ướt tốt nhất, trước + sau đều có hông gia cố, "gặp sỏi hay mưa vẫn bám"; Road 5 từng chạy ~29.000 km lốp sau. <a href="https://www.youtube.com/watch?v=DkYFRfpOfWc">Road 5 vs 6</a> (kênh tổng hợp, không tự đo) — Road 6 ướt tốt hơn, bền hơn ~10%; Road 5 rẻ hơn.</li>
+        <li><b>Km đo độc lập thấp hơn lời quảng cáo</b>: bikereifen24 đo Road 5 13.600 km (XSR700), Road 6 7.677 km (KTM 890 SMT). Km của 2 dòng mua mới là ước cho CB650F có chở người.</li>
+        <li><b>Chốt 02/12</b>: ngân sách 4–5 tr → <b>Dunlop 4,7 tr bao lắp</b>; nới được ~7 tr → <b>Michelin Road 5 mới</b> (an toàn, mưa, bền nhất theo giá). Dunlop: xem date cả 2 lốp + mặt trong trước khi trả tiền. Thay xong chạy nhẹ 150–200 km đầu.</li>
       </ul>
     </div>
   </div>
@@ -556,6 +558,8 @@ render();
 // heSo = hệ số an toàn: 1 · có vá 0,7 · 2 vá 0,6 · gai khối 0,7 (lốp vá chỉ được chạy ≤ 128 km/h, dưới mức 150 km/h Thành chạy).
 // Điểm tổng /100 = (0,5 × hiệu năng + 0,3 × điểm tiền/km + 0,2 × điểm ngân sách) × hệ số. Hạng tự tính trong lRanks().
 const LOP = [
+  {v170:"được · W 270", name:"Michelin Road 5 (mua mới)", seller:"shop VN · thường miễn công thay", size:"120/70 + 180/55", cond:"mới · date mới · đúng cỡ zin · bám ướt top đầu", base:6.8, price:6.8, priceTxt:"~6,8 mới", newP:6.8, km:"~10.000–13.000", cost:590, costTxt:"~520–680", sc:90, approx:true},
+  {v170:"được · W 270", name:"Michelin Road 6 (mua mới)", seller:"shop VN · thường miễn công thay", size:"120/70 + 180/55", cond:"mới · date mới · đúng cỡ zin · bản mới nhất của Road 5", base:8.2, price:8.2, priceTxt:"~8,2 mới", newP:8.2, km:"~10.000–15.000", cost:660, costTxt:"~550–820", sc:91, approx:true},
   {v170:"được · W 270", name:"Dunlop Sportmax Roadsport 2", seller:"N.Đ. · bao lắp, gởi tiệm gần", size:"120/70 + 180/55", cond:"99% · date 26 · báo không vá", base:4.7, price:4.7, priceTxt:"4,7 bao lắp", newP:8.2, km:"6.000–9.000", cost:650, costTxt:"520–780", sc:81},
   {v170:"xem chữ hông lốp (H/V/W)", name:"Kingtyre (mới 100%)", seller:"P.M.T. · Dĩ An", size:"120/70 + 180/55", cond:"mới · date 2026 · hãng giá rẻ, chưa có bài thử độc lập", base:3.3, price:3.6, priceTxt:"3,3 + lắp", newP:3.3, km:"~4.000–6.000", cost:720, costTxt:"~600–900", sc:65, approx:true, warn:true},
   {v170:"được · W 270", name:"Bridgestone S20F", seller:"N.Đ.", size:"120/70 + 190", cond:"90% · báo không vá · chưa có date, dòng 2012", base:3.3, price:3.6, priceTxt:"3,3 + lắp", newP:8.0, newTxt:"~8,0", km:"3.500–4.000", cost:950, costTxt:"900–1.000", sc:64, warn:true},
